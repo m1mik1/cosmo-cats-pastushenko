@@ -1,5 +1,6 @@
 package ua.kpi.pastushenko.cosmocats.application.service;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.kpi.pastushenko.cosmocats.application.exception.ResourceNotFoundException;
@@ -12,6 +13,7 @@ import ua.kpi.pastushenko.cosmocats.domain.repository.ProductRepository;
 import java.util.Objects;
 
 @Service
+@PreAuthorize("hasRole('READER')")
 @Transactional(readOnly = true)
 public class ProductService {
 
@@ -33,6 +35,7 @@ public class ProductService {
                 .orElseThrow(() -> new ResourceNotFoundException("Product", id));
     }
 
+    @PreAuthorize("hasRole('EDITOR')")
     @Transactional
     public Product create(Product product) {
         Objects.requireNonNull(product, "product must not be null");
@@ -43,6 +46,7 @@ public class ProductService {
         return productRepository.create(product);
     }
 
+    @PreAuthorize("hasRole('EDITOR')")
     @Transactional
     public Product update(long id, Product product) {
         requirePositiveId(id);
@@ -55,6 +59,7 @@ public class ProductService {
                 .orElseThrow(() -> new ResourceNotFoundException("Product", id));
     }
 
+    @PreAuthorize("hasRole('EDITOR')")
     @Transactional
     public void delete(long id) {
         requirePositiveId(id);

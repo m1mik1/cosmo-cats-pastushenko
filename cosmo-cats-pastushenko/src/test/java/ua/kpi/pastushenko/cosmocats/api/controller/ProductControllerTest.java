@@ -38,7 +38,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @WebMvcTest(ProductController.class)
 @Import({ApiConfiguration.class, SecurityConfiguration.class})
-@WithMockUser(authorities = {"SCOPE_market.read", "SCOPE_market.write"})
+@WithMockUser(roles = {"READER", "EDITOR"})
 class ProductControllerTest {
     private static final String API = "/api/products";
     private static final String VALID = """

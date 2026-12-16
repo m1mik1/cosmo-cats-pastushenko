@@ -25,7 +25,7 @@ import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@WebMvcTest(ProductController.class)
+@WebMvcTest(controllers = ProductController.class, properties = "cosmo.api-key=")
 @Import({ApiConfiguration.class, SecurityConfiguration.class})
 class BearerSecurityTest {
     private static final TestJwtIssuer ISSUER = new TestJwtIssuer();
@@ -40,6 +40,17 @@ class BearerSecurityTest {
     void anonymousRequestGetsBearerChallenge(String path) throws Exception {
         mvc.perform(get(path)).andExpect(status().isUnauthorized())
                 .andExpect(header().string("WWW-Authenticate", startsWith("Bearer")));
+        verifyNoInteractions(products);
+    }
+
+    @Test void noConfiguredKeyDoesNotGrantAccess() throws Exception {
+        mvc.perform(get(PRODUCTS).header("X-API-Key", "anything")).andExpect(status().isUnauthorized());
+        verifyNoInteractions(products);
+    }
+
+    @Test void unrecognizedScopeCannotRead() throws Exception {
+        mvc.perform(get(PRODUCTS).header("Authorization", "Bearer " + ISSUER.token("unrelated")))
+                .andExpect(status().isForbidden());
         verifyNoInteractions(products);
     }
 

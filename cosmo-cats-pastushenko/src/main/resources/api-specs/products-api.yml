@@ -4,7 +4,7 @@ info:
   description: |
     Контракт API товарів для Cosmo Cats Intergalactic Marketplace.
     Пастушенко Ростислав, ІС-44. Дані зберігаються у PostgreSQL.
-    Для читання потрібен scope market.read, для змін — market.write.
+    Для читання потрібен scope market.read або API Key, для змін — market.write.
     Усі ціни наведено в одній валюті — USD.
     Операція PUT повністю замінює редаговані поля товару.
   version: 1.1.0
@@ -22,6 +22,9 @@ security:
 paths:
   /api/products:
     get:
+      security:
+        - bearerAuth: []
+        - apiKey: []
       tags: [Products]
       operationId: listProducts
       summary: Отримати сторінку товарів
@@ -99,6 +102,9 @@ paths:
     parameters:
       - $ref: '#/components/parameters/ProductId'
     get:
+      security:
+        - bearerAuth: []
+        - apiKey: []
       tags: [Products]
       operationId: getProduct
       summary: Отримати товар за ID
@@ -173,6 +179,11 @@ paths:
           $ref: '#/components/responses/InternalServerError'
 components:
   securitySchemes:
+    apiKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: Лише читання. Не поєднувати з Bearer.
     bearerAuth:
       type: http
       scheme: bearer
@@ -401,13 +412,13 @@ components:
             $ref: '#/components/schemas/FieldError'
   responses:
     Unauthorized:
-      description: Потрібен дійсний Bearer access token.
+      description: Відсутні або недійсні облікові дані.
       headers:
         WWW-Authenticate:
           schema:
             type: string
     Forbidden:
-      description: Токен дійсний, але не надає потрібного scope.
+      description: Бракує дозволу для цієї операції.
     BadRequest:
       description: Невалідні поля, некоректний JSON, типи даних або параметри запиту
       content:

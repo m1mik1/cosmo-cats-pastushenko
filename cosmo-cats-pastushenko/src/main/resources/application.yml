@@ -25,3 +25,6 @@ spring:
 
 server:
   port: 8080
+
+cosmo:
+  api-key: ${COSMO_API_KEY:}

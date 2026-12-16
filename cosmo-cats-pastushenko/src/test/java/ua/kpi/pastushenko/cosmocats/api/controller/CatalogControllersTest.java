@@ -24,7 +24,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @WebMvcTest({CategoryController.class,OrderController.class})
 @Import({ApiConfiguration.class, SecurityConfiguration.class})
-@WithMockUser(authorities = {"SCOPE_market.read", "SCOPE_market.write"})
+@WithMockUser(roles = {"READER", "EDITOR"})
 class CatalogControllersTest {
     @Autowired MockMvc mvc;
     @MockitoBean CategoryService categories;
