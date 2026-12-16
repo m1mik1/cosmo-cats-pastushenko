@@ -1,5 +1,7 @@
 # Cosmo Cats Intergalactic Marketplace
 
+Лабораторна 4.1: запити до API потребують Bearer JWT. [Запуск і перевірка доступу](SECURITY.md).
+
 Пастушенко Ростислав, ІС-44, КПІ. Commerce Development with Java or Kotlin.
 
 Поточний стан: лабораторна 3, блоки 1–3. Товари, категорії й замовлення зберігаються

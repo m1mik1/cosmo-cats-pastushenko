@@ -2,6 +2,7 @@
 
 ### Створити категорію
 POST {{baseUrl}}/api/categories
+Authorization: Bearer {{cosmoAccessToken}}
 Content-Type: application/json
 
 {"name":"Orbital Gadgets"}
@@ -10,6 +11,7 @@ Content-Type: application/json
 
 ### Створити товар
 POST {{baseUrl}}/api/products
+Authorization: Bearer {{cosmoAccessToken}}
 Content-Type: application/json
 
 {"name":"Orbital Laser","description":null,"price":15.50,"categoryId":{{categoryId}},"stockQuantity":10}
@@ -18,6 +20,7 @@ Content-Type: application/json
 
 ### Створити замовлення
 POST {{baseUrl}}/api/orders
+Authorization: Bearer {{cosmoAccessToken}}
 Content-Type: application/json
 
 {"items":[{"productId":{{productId}},"quantity":2}]}
@@ -26,24 +29,31 @@ Content-Type: application/json
 
 ### Очікувана сума 31.00
 GET {{baseUrl}}/api/orders/{{orderId}}
+Authorization: Bearer {{cosmoAccessToken}}
 
 ### Змінити каталог
 PUT {{baseUrl}}/api/products/{{productId}}
+Authorization: Bearer {{cosmoAccessToken}}
 Content-Type: application/json
 
 {"name":"Updated Orbital Laser","description":null,"price":99.00,"categoryId":{{categoryId}},"stockQuantity":10}
 
 ### Назва і ціна замовлення залишаються старими
 GET {{baseUrl}}/api/orders/{{orderId}}
+Authorization: Bearer {{cosmoAccessToken}}
 
 ### Очікується 409: товар має історію замовлення
 DELETE {{baseUrl}}/api/products/{{productId}}
+Authorization: Bearer {{cosmoAccessToken}}
 
 ### Прибрати створені дані у порядку залежностей
 DELETE {{baseUrl}}/api/orders/{{orderId}}
+Authorization: Bearer {{cosmoAccessToken}}
 
 ### Тепер очікується 204
 DELETE {{baseUrl}}/api/products/{{productId}}
+Authorization: Bearer {{cosmoAccessToken}}
 
 ### Видалити тестову категорію
 DELETE {{baseUrl}}/api/categories/{{categoryId}}
+Authorization: Bearer {{cosmoAccessToken}}

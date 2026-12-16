@@ -3,11 +3,11 @@ info:
   title: Cosmo Cats Products API
   description: |
     Контракт API товарів для Cosmo Cats Intergalactic Marketplace.
-    Лабораторна робота № 1. Пастушенко Ростислав, ІС-44.
-    У першій лабораторній дані зберігаються в пам'яті застосунку.
+    Пастушенко Ростислав, ІС-44. Дані зберігаються у PostgreSQL.
+    Для читання потрібен scope market.read, для змін — market.write.
     Усі ціни наведено в одній валюті — USD.
     Операція PUT повністю замінює редаговані поля товару.
-  version: 1.0.0
+  version: 1.1.0
 externalDocs:
   description: Завдання лабораторної роботи № 1
   url: https://grzik-production.notion.site/1-API-89cbf3d0970a836d8b6e8193f5f4e003
@@ -17,6 +17,8 @@ servers:
 tags:
   - name: Products
     description: Створення, перегляд, оновлення та видалення товарів
+security:
+  - bearerAuth: []
 paths:
   /api/products:
     get:
@@ -31,6 +33,10 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/Size'
       responses:
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
         '200':
           description: Сторінка товарів
           content:
@@ -63,6 +69,10 @@ paths:
       requestBody:
         $ref: '#/components/requestBodies/ProductBody'
       responses:
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
         '201':
           description: Товар створено
           headers:
@@ -93,6 +103,10 @@ paths:
       operationId: getProduct
       summary: Отримати товар за ID
       responses:
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
         '200':
           description: Товар знайдено
           content:
@@ -117,6 +131,10 @@ paths:
       requestBody:
         $ref: '#/components/requestBodies/ProductBody'
       responses:
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
         '200':
           description: Оновлений товар
           content:
@@ -139,6 +157,10 @@ paths:
       summary: Видалити товар за ID
       description: Повторне видалення вже відсутнього товару повертає 404.
       responses:
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
         '204':
           description: Товар видалено; тіло відповіді відсутнє
         '400':
@@ -150,6 +172,11 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
   parameters:
     ProductId:
       name: productId
@@ -373,6 +400,14 @@ components:
           items:
             $ref: '#/components/schemas/FieldError'
   responses:
+    Unauthorized:
+      description: Потрібен дійсний Bearer access token.
+      headers:
+        WWW-Authenticate:
+          schema:
+            type: string
+    Forbidden:
+      description: Токен дійсний, але не надає потрібного scope.
     BadRequest:
       description: Невалідні поля, некоректний JSON, типи даних або параметри запиту
       content:

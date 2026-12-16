@@ -1,6 +1,13 @@
 spring:
   application:
     name: cosmo-cats-pastushenko
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${COSMO_ISSUER_URI:http://localhost:18080/realms/cosmo}
+          jwk-set-uri: ${COSMO_JWKS_URI:${spring.security.oauth2.resourceserver.jwt.issuer-uri}/protocol/openid-connect/certs}
+          audiences: ${COSMO_AUDIENCE:cosmo-api}
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:15432/cosmo_cats}
     username: ${DB_USERNAME:cosmo}

@@ -3,6 +3,10 @@ package ua.kpi.pastushenko.cosmocats.integration;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+import ua.kpi.pastushenko.cosmocats.security.TestJwtIssuer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +27,10 @@ import static org.assertj.core.api.Assertions.assertThat;
         properties = "server.servlet.context-path=/cosmo")
 @Import(PostgresTestConfiguration.class)
 class ProductApiIT {
+    private static final TestJwtIssuer ISSUER = new TestJwtIssuer();
+    @DynamicPropertySource static void jwtSettings(DynamicPropertyRegistry registry) { ISSUER.configure(registry); }
+    @AfterAll static void stopIssuer() { ISSUER.close(); }
+
     private static final String API = "/cosmo/api/products";
     private static final String VALID = """
             {"name":"Stellar Treats","description":"Space food","price":12.500,"categoryId":1,"stockQuantity":10}
@@ -103,6 +111,7 @@ class ProductApiIT {
     private HttpResponse<String> send(String method, String path, String body) throws Exception {
         var request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + path))
                 .timeout(Duration.ofSeconds(10)).header("Accept", "application/json")
+                .header("Authorization", "Bearer " + ISSUER.token("market.read market.write"))
                 .method(method, body == null ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(body));
         if (body != null) {
             request.header("Content-Type", "application/json");

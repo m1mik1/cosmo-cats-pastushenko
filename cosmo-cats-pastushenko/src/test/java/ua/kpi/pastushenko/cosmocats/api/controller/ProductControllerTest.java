@@ -11,6 +11,8 @@ import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.security.test.context.support.WithMockUser;
+import ua.kpi.pastushenko.cosmocats.config.SecurityConfiguration;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -35,7 +37,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(ProductController.class)
-@Import(ApiConfiguration.class)
+@Import({ApiConfiguration.class, SecurityConfiguration.class})
+@WithMockUser(authorities = {"SCOPE_market.read", "SCOPE_market.write"})
 class ProductControllerTest {
     private static final String API = "/api/products";
     private static final String VALID = """

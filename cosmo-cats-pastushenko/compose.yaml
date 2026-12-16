@@ -16,6 +16,21 @@ services:
       retries: 12
       start_period: 10s
 
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    profiles: ["security"]
+    entrypoint: ["/bin/bash", "-ec"]
+    command:
+      - |
+        : "$${COSMO_CLIENT_SECRET:?Set COSMO_CLIENT_SECRET before starting Keycloak}"
+        exec /opt/keycloak/bin/kc.sh start-dev --import-realm
+    environment:
+      COSMO_CLIENT_SECRET: ${COSMO_CLIENT_SECRET:-}
+    ports:
+      - "127.0.0.1:18080:8080"
+    volumes:
+      - ./security/cosmo-realm.json:/opt/keycloak/data/import/cosmo-realm.json:ro
+
   migrate:
     image: liquibase/liquibase:4.33.0
     profiles: ["tools"]
