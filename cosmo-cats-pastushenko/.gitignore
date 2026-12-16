@@ -12,3 +12,4 @@ Thumbs.db
 .env.*
 !.env.example
 *.log
+http-client.private.env.json

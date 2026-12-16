@@ -1,4 +1,5 @@
 package ua.kpi.pastushenko.cosmocats.application.service;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.kpi.pastushenko.cosmocats.application.exception.ResourceNotFoundException;
@@ -9,6 +10,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.HashSet;
 import java.util.List;
 @Service
+@PreAuthorize("hasRole('READER')")
 @Transactional(readOnly = true)
 public class OrderService {
     private final OrderRepository orders;
@@ -18,17 +20,20 @@ public class OrderService {
     public Order getById(long id) {
         requireId(id); return orders.findById(id).orElseThrow(() -> new ResourceNotFoundException("Order", id));
     }
+    @PreAuthorize("hasRole('EDITOR')")
     @Transactional
     public Order create(List<CartItem> items) {
         // PostgreSQL timestamptz stores microseconds; return the same precision that will be read back.
         return orders.create(new Order(null, snapshots(items), Instant.now().truncatedTo(ChronoUnit.MICROS)));
     }
+    @PreAuthorize("hasRole('EDITOR')")
     @Transactional
     public Order update(long id, List<CartItem> items) {
         var original = getById(id);
         var replacement = new Order(id, snapshots(items), original.getCreatedAt());
         return orders.update(id, replacement).orElseThrow(() -> new ResourceNotFoundException("Order", id));
     }
+    @PreAuthorize("hasRole('EDITOR')")
     @Transactional
     public void delete(long id) { requireId(id); if (!orders.deleteById(id)) { throw new ResourceNotFoundException("Order", id); } }
     private List<OrderItem> snapshots(List<CartItem> items) {

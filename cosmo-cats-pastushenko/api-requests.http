@@ -3,14 +3,17 @@
 
 ### Список товарів. Нумерація сторінок починається з нуля.
 GET {{baseUrl}}/api/products?page=0&size=2
+Authorization: Bearer {{cosmoAccessToken}}
 Accept: application/json
 
 ### Початковий товар
 GET {{baseUrl}}/api/products/1
+Authorization: Bearer {{cosmoAccessToken}}
 Accept: application/json
 
 ### Створити товар. Укажи отриманий id у змінній productId на початку файлу.
 POST {{baseUrl}}/api/products
+Authorization: Bearer {{cosmoAccessToken}}
 Content-Type: application/json
 
 {
@@ -23,10 +26,12 @@ Content-Type: application/json
 
 ### Прочитати створений товар
 GET {{baseUrl}}/api/products/{{productId}}
+Authorization: Bearer {{cosmoAccessToken}}
 Accept: application/json
 
 ### Повністю оновити товар. Пропущений description стає null.
 PUT {{baseUrl}}/api/products/{{productId}}
+Authorization: Bearer {{cosmoAccessToken}}
 Content-Type: application/json
 
 {
@@ -38,12 +43,15 @@ Content-Type: application/json
 
 ### Видалити товар: 204, без тіла відповіді
 DELETE {{baseUrl}}/api/products/{{productId}}
+Authorization: Bearer {{cosmoAccessToken}}
 
 ### Видалений товар: 404
 GET {{baseUrl}}/api/products/{{productId}}
+Authorization: Bearer {{cosmoAccessToken}}
 
 ### Помилки валідації: 400, із переліком полів
 POST {{baseUrl}}/api/products
+Authorization: Bearer {{cosmoAccessToken}}
 Content-Type: application/json
 
 {
@@ -55,6 +63,7 @@ Content-Type: application/json
 
 ### Невідома категорія: 404
 POST {{baseUrl}}/api/products
+Authorization: Bearer {{cosmoAccessToken}}
 Content-Type: application/json
 
 {
@@ -66,15 +75,18 @@ Content-Type: application/json
 
 ### Некоректна пагінація: 400
 GET {{baseUrl}}/api/products?page=-1&size=0
+Authorization: Bearer {{cosmoAccessToken}}
 
 ### Непідтримуваний тип вмісту: 415
 POST {{baseUrl}}/api/products
+Authorization: Bearer {{cosmoAccessToken}}
 Content-Type: text/plain
 
 not JSON
 
 ### PUT: назви полів у errors мають бути name, price, categoryId, stockQuantity
 PUT {{baseUrl}}/api/products/1
+Authorization: Bearer {{cosmoAccessToken}}
 Content-Type: application/json
 
 {
@@ -86,6 +98,7 @@ Content-Type: application/json
 
 ### Некратна 0.01 ціна: 400 та errors[].field = price
 POST {{baseUrl}}/api/products
+Authorization: Bearer {{cosmoAccessToken}}
 Content-Type: application/json
 
 {
@@ -97,6 +110,7 @@ Content-Type: application/json
 
 ### Кінцеві нулі дозволено: 201, ціна у відповіді 12.50
 POST {{baseUrl}}/api/products
+Authorization: Bearer {{cosmoAccessToken}}
 Content-Type: application/json
 
 {
